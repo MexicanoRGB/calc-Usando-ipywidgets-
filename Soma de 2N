@@ -1,0 +1,21 @@
+import ipywidgets as widgets
+from IPython.display import display
+
+num1 = widgets.FloatText(value=0, description='Número 1:')
+
+num2 = widgets.FloatText(value=0, description='Número 2:')
+
+botao = widgets.Button(description='Calcular soma')
+
+saida = widgets.Output()
+
+def calcular_soma(b):
+    with saida:
+        saida.clear_output()
+        soma = num1.value + num2.value
+        print(f'A soma de {num1.value} e {num2.value} é: {soma}')
+
+
+botao.on_click(calcular_soma)
+
+display(num1, num2, botao, saida)
